@@ -3,41 +3,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Madinaxon Mansurova — Portfolio</title>
-<meta name="description" content="Madinaxon Mansurova: dasturchi va grafik dizayner / developer and graphic designer.">
+<title>Madinaxon Mansurova — Dasturchi va grafik dizayner</title>
+<meta name="description" content="Madinaxon Mansurova — dasturchi va grafik dizayner. Web-saytlar, brending va AI loyihalar: DehqonAI platformasi va Telegram bot.">
+<meta name="author" content="Madinaxon Mansurova">
+<link rel="canonical" href="https://madinamansurova064.github.io/portfolio/">
+<meta name="theme-color" content="#F2F6FF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09112A" media="(prefers-color-scheme: dark)">
+
+<!-- Open Graph / ijtimoiy tarmoq kartasi -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Madinaxon Mansurova">
+<meta property="og:title" content="Madinaxon Mansurova — Dasturchi va grafik dizayner">
+<meta property="og:description" content="Web-saytlar, brending va AI loyihalar. DehqonAI — aqlli qishloq xoʻjaligi platformasi muallifi.">
+<meta property="og:url" content="https://madinamansurova064.github.io/portfolio/">
+<meta property="og:image" content="https://madinamansurova064.github.io/portfolio/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Madinaxon Mansurova — Portfolio">
+<meta name="twitter:description" content="Dasturchi va grafik dizayner: web-saytlar, brending va AI loyihalar.">
+<meta name="twitter:image" content="https://madinamansurova064.github.io/portfolio/images/og.jpg">
+
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+
+<!-- Mavzuni sahifa chizilishidan oldin qoʻllash: qorongʻi rejimda oq chaqnash boʻlmaydi -->
+<script>
+try {
+  var saved = localStorage.getItem('theme');
+  var theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.dataset.theme = theme;
+} catch (e) {}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Madinaxon Mansurova",
+  "jobTitle": "Dasturchi va grafik dizayner",
+  "url": "https://madinamansurova064.github.io/portfolio/",
+  "image": "https://madinamansurova064.github.io/portfolio/images/madina.jpg",
+  "sameAs": ["https://github.com/madinamansurova064"],
+  "knowsAbout": ["Web development", "Graphic design", "Artificial intelligence", "Telegram bots"]
+}
+</script>
 </head>
 <body>
 
-<header class="top">
-  <a class="logo" href="#home" aria-label="Madinaxon Mansurova">M<span>.</span>M</a>
-  <nav aria-label="Menu">
+<a class="skip" href="#main" data-i18n="skip"></a>
+
+<header class="top" id="top">
+  <a class="logo" href="#home">M<span>.</span>M<span class="sr-only"> — Madinaxon Mansurova</span></a>
+  <nav id="nav" aria-label="Menu">
     <a href="#about" data-i18n="nav_about"></a>
     <a href="#skills" data-i18n="nav_skills"></a>
+    <a href="#services" data-i18n="nav_services"></a>
     <a href="#works" data-i18n="nav_works"></a>
     <a href="#contact" data-i18n="nav_contact"></a>
   </nav>
   <div class="tools">
-    <div class="lang" role="group" aria-label="Language">
-      <button data-lang="uz">UZ</button><button data-lang="en">EN</button>
+    <div class="lang" role="group" data-i18n-aria="lang_label">
+      <button type="button" data-lang="uz" aria-pressed="true">UZ</button><button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <button class="theme" id="theme" aria-label="Theme">
-      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+    <button type="button" class="theme" id="theme" data-i18n-aria="theme_label">
+      <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>
+    </button>
+    <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="nav" data-i18n-aria="menu_label">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero" id="home">
     <div class="hero-text">
       <p class="hi" data-i18n="hero_hi"></p>
       <h1 id="name" aria-label="Madinaxon Mansurova"><span class="l1">Madinaxon</span><span class="l2">Mansurova</span></h1>
-      <p class="role"><span id="role"></span><i class="caret"></i></p>
+      <p class="role"><span id="role"></span><i class="caret" aria-hidden="true"></i></p>
       <p class="lead" data-i18n="hero_p"></p>
       <div class="cta">
         <a class="btn primary" href="#works" data-i18n="cta_works"></a>
@@ -47,77 +96,96 @@
 
     <div class="canvas" id="canvas">
       <div class="frame">
-        <img src="images/madina.png" alt="Madinaxon Mansurova" width="504" height="616">
+        <img src="images/madina.jpg" alt="Madinaxon Mansurova" width="504" height="616" fetchpriority="high">
         <b class="h tl"></b><b class="h tr"></b><b class="h bl"></b><b class="h br"></b>
         <span class="size">504 × 616</span>
       </div>
-      <div class="cursor c-design" data-depth="26">
+      <div class="cursor c-design" data-depth="26" aria-hidden="true">
         <svg viewBox="0 0 16 16" width="18" height="18"><path d="M1 1l5.5 14 2-5.5L14 7.5z" fill="currentColor"/></svg>
         <em data-i18n="tag_design"></em>
       </div>
-      <div class="cursor c-code" data-depth="-20">
+      <div class="cursor c-code" data-depth="-20" aria-hidden="true">
         <svg viewBox="0 0 16 16" width="18" height="18"><path d="M1 1l5.5 14 2-5.5L14 7.5z" fill="currentColor"/></svg>
         <em data-i18n="tag_code"></em>
       </div>
-      <div class="sticker s-code" data-drag>&lt;/&gt;</div>
-      <div class="sticker s-star" data-drag>✦</div>
-      <div class="sticker s-dot" data-drag></div>
+      <div class="sticker s-code" data-drag aria-hidden="true">&lt;/&gt;</div>
+      <div class="sticker s-star" data-drag aria-hidden="true">✦</div>
+      <div class="sticker s-dot" data-drag aria-hidden="true"></div>
       <p class="drag-hint" data-i18n="drag_hint"></p>
     </div>
   </section>
 
   <section class="about" id="about">
-    <h2 data-i18n="about_title"></h2>
-    <div class="about-body">
+    <h2><span class="num" aria-hidden="true">01</span><span data-i18n="about_title"></span></h2>
+    <div class="about-body reveal" data-reveal>
       <p data-i18n="about_p1"></p>
       <p data-i18n="about_p2"></p>
     </div>
   </section>
 
   <section class="skills" id="skills">
-    <h2 data-i18n="skills_title"></h2>
-    <div class="tabs" role="tablist">
-      <button role="tab" data-tab="design" class="on" data-i18n="tab_design"></button>
-      <button role="tab" data-tab="code" data-i18n="tab_code"></button>
+    <h2><span class="num" aria-hidden="true">02</span><span data-i18n="skills_title"></span></h2>
+    <div class="skills-panel reveal" data-reveal>
+      <div class="tabs" role="tablist" data-i18n-aria="skills_title">
+        <button type="button" role="tab" id="tab-design" aria-controls="layers-panel" aria-selected="true" data-tab="design" class="on" data-i18n="tab_design"></button>
+        <button type="button" role="tab" id="tab-code" aria-controls="layers-panel" aria-selected="false" data-tab="code" data-i18n="tab_code"></button>
+      </div>
+      <div class="layers-panel" id="layers-panel" role="tabpanel" aria-labelledby="tab-design">
+        <ul class="layers" id="layers"></ul>
+      </div>
     </div>
-    <ul class="layers" id="layers"></ul>
+  </section>
+
+  <section class="services" id="services">
+    <h2><span class="num" aria-hidden="true">03</span><span data-i18n="services_title"></span></h2>
+    <p class="note" data-i18n="services_note"></p>
+    <div class="grid reveal" data-reveal>
+      <article class="service tilt">
+        <div class="art w1"><i></i><i></i><i></i></div>
+        <h3 data-i18n="s1_t"></h3><p data-i18n="s1_d"></p>
+      </article>
+      <article class="service tilt">
+        <div class="art w2"><u></u><u></u><u></u></div>
+        <h3 data-i18n="s2_t"></h3><p data-i18n="s2_d"></p>
+      </article>
+      <article class="service tilt">
+        <div class="art w3"><s></s></div>
+        <h3 data-i18n="s3_t"></h3><p data-i18n="s3_d"></p>
+      </article>
+    </div>
   </section>
 
   <section class="works" id="works">
-    <h2 data-i18n="works_title"></h2>
+    <h2><span class="num" aria-hidden="true">04</span><span data-i18n="works_title"></span></h2>
     <p class="note" data-i18n="works_note"></p>
-    <div class="grid">
-      <article class="work w1 tilt">
-        <div class="art"><i></i><i></i><i></i></div>
-        <h3 data-i18n="w1_t"></h3><p data-i18n="w1_d"></p>
-      </article>
-      <article class="work w2 tilt">
-        <div class="art"><u></u><u></u><u></u></div>
-        <h3 data-i18n="w2_t"></h3><p data-i18n="w2_d"></p>
-      </article>
-      <article class="work w3 tilt">
-        <div class="art"><s></s></div>
-        <h3 data-i18n="w3_t"></h3><p data-i18n="w3_d"></p>
-      </article>
-    </div>
+    <div class="projects" id="projects"></div>
+    <noscript>
+      <p class="note">Loyihalarni koʻrish uchun JavaScript kerak. / Projects need JavaScript. <a href="https://github.com/madinamansurova064">GitHub</a></p>
+    </noscript>
   </section>
 
   <section class="contact" id="contact">
-    <h2 data-i18n="contact_title"></h2>
+    <h2><span class="num" aria-hidden="true">05</span><span data-i18n="contact_title"></span></h2>
     <p data-i18n="contact_p"></p>
+    <a class="mail" href="mailto:madinamansurova064@gmail.com">
+      <span>madinamansurova064@gmail.com</span>
+      <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
     <div class="links">
-      <!-- Quyidagi havolalarni oʻzingnikiga almashtir / Replace these links with yours -->
-      <a href="mailto:@mansurobamadinaxon064.com">@mansurobamadinaxon064.com</a>
-      <a href="https://t.me/username" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://instagram.com/username" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://github.com/username" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/madinamansurova064" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.8.1-.8.1-.8 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.2 18.3 4.5 18.3 4.5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+        <span data-i18n="contact_github"></span>
+      </a>
     </div>
   </section>
 </main>
 
-<footer>© <span id="year"></span> Madinaxon Mansurova <span data-i18n="footer"></span></footer>
+<footer>
+  <p>© <span id="year"></span> Madinaxon Mansurova · <span data-i18n="footer"></span></p>
+  <a href="https://github.com/madinamansurova064/portfolio" target="_blank" rel="noopener" data-i18n="footer_code"></a>
+</footer>
 
-<script src="js/lang.js"></script>
+<script src="js/data.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
