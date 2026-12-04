@@ -93,11 +93,32 @@ const PROJECTS = [
   {
     id: "dehqonai",
     featured: true,
+    scene: true,
     cover: "images/dehqon-ai-cover.jpg",
     logo: "images/dehqon-ai-logo.jpg",
     tags: ["AI", "Computer Vision", "Telegram bot", "Web"],
     live: "https://dehqon-ai.vercel.app/",
     bot: "https://t.me/dehqonai_uz_bot",
+    sceneText: {
+      uz: {
+        status: "Tashxis tayyor",
+        time: "3.0 s",
+        score: "97%",
+        scoreLabel: "aniqlik",
+        disease: "Fitofomoz (Late blight)",
+        crop: "Pomidor bargi · namuna",
+        advice: "Sugʻorishni 2 kunga kechiktiring"
+      },
+      en: {
+        status: "Diagnosis ready",
+        time: "3.0 s",
+        score: "97%",
+        scoreLabel: "accuracy",
+        disease: "Late blight (Fitofomoz)",
+        crop: "Tomato leaf · sample",
+        advice: "Delay watering by 2 days"
+      }
+    },
     uz: {
       title: "DehqonAI — aqlli agro platforma",
       desc: "Sunʼiy intellekt ekin kasalliklarini 3 soniyada aniqlaydi, ob-havo va sugʻorish boʻyicha maslahat beradi. Web-platforma va Telegram bot."

@@ -112,6 +112,71 @@
     });
   }
 
+  function buildScene(p, s) {
+    const make = (tag, cls, text) => {
+      const node = document.createElement(tag);
+      if (cls) node.className = cls;
+      if (text != null) node.textContent = text;
+      return node;
+    };
+
+    const scene = make('div', 'scene');
+    scene.setAttribute('aria-hidden', 'true');
+
+    const leaf = make('div', 'scene-leaf');
+    leaf.innerHTML = '<svg viewBox="0 0 240 260" fill="none"><defs><linearGradient id="dehqonLeaf" x1="40" y1="20" x2="210" y2="240" gradientUnits="userSpaceOnUse"><stop stop-color="#B9F36B"/><stop offset="1" stop-color="#2E7D50"/></linearGradient></defs><path d="M120 8C196 58 206 170 120 252 34 170 44 58 120 8Z" fill="url(#dehqonLeaf)"/><path d="M120 24v210" stroke="#0A2416" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/><g stroke="#0A2416" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"><path d="M120 66 74 46M120 66l46-20"/><path d="M120 104 58 80M120 104l62-24"/><path d="M120 142l-56-16M120 142l56-16"/><path d="M120 180l-44-4M120 180l44-4"/><path d="M120 214l-26 8M120 214l26 8"/></g></svg>';
+    scene.appendChild(leaf);
+
+    const brand = make('div', 'scene-brand');
+    if (p.logo) {
+      const logo = make('img', 'scene-logo');
+      logo.src = p.logo;
+      logo.alt = '';
+      logo.width = 38;
+      logo.height = 38;
+      logo.loading = 'lazy';
+      brand.appendChild(logo);
+    }
+    const brandText = make('span', 'scene-brandtext');
+    brandText.append(
+      make('b', null, 'DehqonAI'),
+      make('em', null, lang === 'en' ? 'Smart farming platform' : 'Aqlli agro platforma')
+    );
+    brand.appendChild(brandText);
+    scene.appendChild(brand);
+
+    const panel = make('div', 'scene-panel');
+
+    const top = make('div', 'scene-top');
+    const status = make('span', 'scene-status');
+    status.append(make('i', 'live-dot'), document.createTextNode(s.status));
+    top.append(status, make('span', 'scene-time', s.time));
+
+    const score = make('div', 'scene-score');
+    score.append(make('b', null, s.score), make('span', null, s.scoreLabel));
+
+    const meter = make('div', 'scene-meter');
+    const fill = make('i');
+    fill.style.width = s.score;
+    meter.appendChild(fill);
+
+    const advice = make('p', 'scene-advice');
+    advice.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.5 5 7 5 9.5a5 5 0 0 1-10 0C7 10 8.5 7.5 12 3Z"/></svg>';
+    advice.appendChild(document.createTextNode(s.advice));
+
+    panel.append(
+      top,
+      score,
+      make('p', 'scene-disease', s.disease),
+      make('p', 'scene-crop', s.crop),
+      meter,
+      advice
+    );
+    scene.appendChild(panel);
+
+    return scene;
+  }
+
   function renderProjects() {
     const wrap = $('#projects');
     if (!wrap) return;
@@ -128,9 +193,16 @@
       cover.href = primary;
       cover.target = '_blank';
       cover.rel = 'noopener';
-      cover.setAttribute('aria-label', copy.title);
 
-      if (p.cover) {
+      const coverLabel = document.createElement('span');
+      coverLabel.className = 'sr-only';
+      coverLabel.textContent = copy.title;
+      cover.appendChild(coverLabel);
+
+      if (p.scene && p.sceneText) {
+        cover.classList.add('has-scene');
+        cover.appendChild(buildScene(p, p.sceneText[lang] || p.sceneText.uz));
+      } else if (p.cover) {
         const img = document.createElement('img');
         img.className = 'cover-img';
         img.src = p.cover;
@@ -155,7 +227,7 @@
         article.appendChild(flag);
       }
 
-      if (p.logo) {
+      if (p.logo && !p.scene) {
         const logo = document.createElement('img');
         logo.className = 'project-logo';
         logo.src = p.logo;
